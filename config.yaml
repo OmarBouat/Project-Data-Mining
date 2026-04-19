@@ -1,0 +1,95 @@
+# Data Mining Project Configuration - Crop Recommendation
+
+## Dataset
+dataset:
+  name: "Crop Recommendation Dataset"
+  file: "Crop_recommendation.csv"
+  description: "Agro-climatic data with 2200 observations, 7 features, and a multiclass target variable"
+
+## Preprocessing
+preprocessing:
+  test_size: 0.2
+  random_state: 42
+  normalization: "StandardScaler"
+  stratify: true
+  handle_zeros:
+    enabled: false
+
+## Outlier Detection
+outliers:
+  method: "IQR"
+  multiplier: 1.5
+  action: "keep"
+  reason: "Extreme values may correspond to rare but plausible agricultural conditions"
+
+## Feature Selection
+feature_selection:
+  methods:
+    - "correlation_analysis"
+    - "f_statistics"
+    - "random_forest_importance"
+  top_k: 5
+
+## Cross-Validation
+cross_validation:
+  cv_folds: 4
+  scoring: "accuracy"
+  n_jobs: -1
+
+## Models
+models:
+  logistic_regression:
+    enabled: true
+    params:
+      C: [0.001, 0.01, 0.1, 1, 10, 100]
+      penalty: ["l2"]
+      solver: ["lbfgs", "liblinear"]
+      max_iter: 1000
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: [50, 100, 150]
+      max_depth: [5, 10, 15, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+
+  svm:
+    enabled: true
+    params:
+      C: [0.1, 1, 10, 100]
+      kernel: ["linear", "rbf", "poly"]
+      gamma: ["scale", "auto"]
+      probability: true
+
+  gradient_boosting:
+    enabled: true
+    params:
+      n_estimators: [50, 100, 150]
+      learning_rate: [0.01, 0.05, 0.1]
+      max_depth: [3, 5, 7]
+      min_samples_split: [2, 5, 10]
+
+## Evaluation Metrics
+metrics:
+  - "accuracy"
+  - "precision"
+  - "recall"
+  - "f1_score"
+  - "roc_auc"
+
+## Output
+output:
+  results_dir: "results"
+  figures_dir: "figures"
+  save_models: true
+  save_report: true
+  format: ["json", "csv", "pkl"]
+
+## Visualization
+visualization:
+  style: "whitegrid"
+  palette: "husl"
+  figure_size: [12, 6]
+  dpi: 300
+  save_figures: true

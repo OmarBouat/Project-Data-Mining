@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+conda-env/
+.conda/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Model artifacts and generated outputs (typically large)
+results/*.pkl
+results/*.joblib
+results/*.json
+results/*.csv
+
+# Generated figures and plots
+figures/*.png
+figures/*.jpg
+figures/*.jpeg
+figures/*.pdf
+figures/*.svg
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store/
+.project
+.pydevproject
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Data (typically large or sensitive)
+data/*.csv
+*.xlsx
+*.xls
+clean_data/
+raw_data/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Credentials and sensitive info
+config_secret.yaml
+*.key
+*.pem
+secrets/
+credentials/
+
+# Logs
+*.log
+*.logs
+*.pot
+
+# Cache
+.cache/
+*.cache
